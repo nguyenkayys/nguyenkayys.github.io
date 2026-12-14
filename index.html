@@ -2,201 +2,360 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Kayys Trần Computer - Chuyên PC & Laptop Chính Hãng</title>
-    
-    <!-- Font Awesome 6 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
-    
-    <!-- Main CSS -->
-    <link rel="stylesheet" href="css/style.css">
-
-    <link rel="icon" type="image/png" href="https://via.placeholder.com/32x32?text=K">
-
-    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinhKienPC Store - Chuyên Linh Kiện Máy Tính</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<header class="header">
+    <!-- TOP BAR -->
     <div class="top-bar">
-    <div class="logo">
-        <h1> Kayys Trần Computer <span> Gaming & PC </span></h1>
+        🔥 Khuyến mãi sốc: Freeship toàn quốc cho đơn hàng từ 20.000.000đ!
     </div>
-    <div class="search-bar">
-        <input type="text" id="searchInput" placeholder="Tìm kiếm PC, Laptop, linh kiện...">
-        <button id="searchBtn"><i class="fas fa-search"></i></button>
-    </div>
-    <div class="user-icon" id="userIcon">
-        <i class="fas fa-user"></i> 
-        <span id="userNameDisplay">Tài khoản</span>
-    </div>
-    <div class="cart-icon" id="cartIcon">
-        <i class="fas fa-shopping-cart"></i> Giỏ hàng <span id="cartTotalCount" class="cart-count">0</span>
-    </div>
-    <div class="logout-btn" id="logoutBtn" style="display:none;">
-        <i class="fas fa-sign-out-alt"></i> Đăng xuất
-    </div>
-     <div class="history-btn" id="historyBtn" style="display:none;">
-     <i class="fas fa-history"></i> Lịch sử
-    </div>
-</div>
-    
-    <div class="nav-links">
-        <a href="#" data-category="all" class="active nav-cat">Tất cả</a>
-        <a href="baitaplab.html">Bài tập Lab</a>
-        <a href="#" data-category="pc">PC Gaming</a>
-        <a href="#" data-category="laptop">Laptop</a>
-        <a href="#" data-category="phukien">Phụ kiện & Màn hình</a>
-        <a href="#" data-category="pc">Khuyến mãi hot</a>
-    </div>
-</header>
 
-<div class="container">
-    <div class="hero">
-        <div class="hero-text">
-            <h2>Build PC chất - Giá rẻ bất ngờ</h2>
-            <p>Kayys Trần Computer Tự tin đồng hành cùng game thủ & dân văn phòng. Cam kết chính hãng 100%.</p>
-            <button class="hero-btn" id="heroExploreBtn">⚡ Khám phá ngay</button>
+    <!-- HEADER -->
+    <header>
+        <div class="logo" onclick="showPage('home')">
+            <span class="logo-icon">🖥️</span> LinhKien<span>PC🖥️</span>
         </div>
-        <div class="hero-icon">🖥️🎮</div>
-    </div>
-
-    <div class="filters" id="filterGroup">
-        <button data-filter="all" class="filter-btn active">Tất cả sản phẩm</button>
-        <button data-filter="pc" class="filter-btn">PC Gaming</button>
-        <button data-filter="laptop" class="filter-btn">Laptop</button>
-        <button data-filter="phukien" class="filter-btn">Phụ kiện</button>
-    </div>
-
-    <div class="products-grid" id="productsContainer">
-        <div class="loading">Đang tải sản phẩm...</div>
-    </div>
-</div>
-
-<div class="footer">
-    <p> 2026 Kayys Trần Computer - Địa chỉ: Trường Đại Học Công Nghệ Sài Gòn, TP.HCM | Hotline: 123456789</p>
-    <p class="social-icons">
-        <i class="fab fa-facebook"></i> 
-        <i class="fab fa-instagram"></i> 
-        <i class="fab fa-tiktok"></i> 
-        Kayys Trần Tech
-    </p>
-</div>
-
-<!-- Cart Modal Sidebar -->
-<div class="cart-overlay" id="cartOverlay"></div>
-<div class="cart-sidebar" id="cartSidebar">
-    <div class="cart-header">
-        <span>🛒 Giỏ hàng của bạn</span>
-        <span id="closeCart" class="close-cart">&times;</span>
-    </div>
-    <div class="cart-items" id="cartItemsList">
-        <div class="empty-cart">Giỏ hàng trống</div>
-    </div>
-    <div class="cart-total" id="cartTotalPrice">Tổng: 0đ</div>
-    <button class="checkout-btn" id="checkoutBtn">Thanh toán ngay</button>
-</div>
-
-<!-- Popup chi tiết sản phẩm -->
-<div id="productPopup" class="product-popup">
-    <div class="popup-content">
-        <span class="close-popup-btn" id="closePopupBtn">&times;</span>
-        <div class="popup-body" id="popupBody">
-            <!-- Nội dung chi tiết sản phẩm sẽ được JS chèn vào -->
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Bạn cần tìm linh kiện gì hôm nay?" oninput="searchProduct()">
+            <span class="search-icon">🔍</span>
         </div>
-    </div>
-</div>
-
-<!-- SIÊU HIỆU ỨNG CHÀO MỪNG -->
-<div id="superEffect" class="super-effect">
-    
-    <!-- 🐉 CON RỒNG SỐ 1 (BÊN TRÁI) -->
-    <div class="dragon dragon-left">
-        <img src="images/products/OIP.webp" alt="Rồng vàng" class="dragon-img">
-        <div class="fire fire-left">🔥</div>
-    </div>
-    
-    <!-- 🐉 CON RỒNG SỐ 2 (BÊN PHẢI) -->
-    <div class="dragon dragon-right">
-        <img src="images/products/R.jpg" alt="Rồng xanh" class="dragon-img">
-        <div class="fire fire-right">🔥</div>
-    </div>
-    
-    <div class="effect-container">
-        <div class="glitch-text" data-text="WELCOME TO">WELCOME TO</div>
-        <div class="neon-text">KAYYS TRẦN</div>
-        <div class="laser-text">COMPUTER</div>
-        <div class="sub-text">⚡ GAMING · PC · LAPTOP · LINH KIỆN ⚡</div>
-        <button class="enter-btn" id="enterBtn">🔥 ENTER THE GAME 🔥</button>
-    </div>
-    <canvas id="fireworkCanvas"></canvas>
-</div>
-
-<!-- Popup Đăng nhập / Đăng ký -->
-<div id="loginPopup" class="login-popup">
-    <div class="login-container">
-        <span class="close-login" id="closeLoginBtn">&times;</span>
-        <div class="login-tabs">
-            <button class="tab-btn active" data-tab="login">Đăng nhập</button>
-            <button class="tab-btn" data-tab="register">Đăng ký</button>
+        <div class="header-actions">
+            <div class="user-group" id="user-group">
+                <div class="action-item" id="login-btn" onclick="showPage('login')">
+                    <span class="icon">👤</span>
+                    <span>Đăng nhập</span>
+                </div>
+                <div class="user-logged-in" id="user-logged-in" style="display: none;">
+                    <div class="action-item" id="user-profile" onclick="handleUserClick()">
+                        <span class="icon" id="user-icon">👤</span>
+                        <span id="user-name">Khách hàng</span>
+                    </div>
+                    <button class="logout-btn" onclick="logout()">Đăng xuất</button>
+                </div>
+            </div>
+            <div class="action-item cart-icon" onclick="toggleCart()">
+                <span class="icon">🛒</span>
+                <span>Giỏ hàng</span>
+                <span class="cart-badge" id="cart-count">0</span>
+            </div>
         </div>
-        
-        <!-- Form Đăng nhập -->
-        <div id="loginForm" class="login-form active">
-            <h3>Chào mừng trở lại!</h3>
-            <input type="text" id="loginUsername" placeholder="Tên đăng nhập">
-            <input type="password" id="loginPassword" placeholder="Mật khẩu">
-            <button id="doLoginBtn">Đăng nhập</button>
-            <p class="form-note">Demo: user / 123456</p>
-        </div>
-        
-        <!-- Form Đăng ký -->
-        <div id="registerForm" class="login-form">
-            <h3>Tạo tài khoản mới</h3>
-            <input type="text" id="regFullname" placeholder="Họ tên">
-            <input type="text" id="regUsername" placeholder="Tên đăng nhập">
-            <input type="password" id="regPassword" placeholder="Mật khẩu">
-            <input type="password" id="regConfirmPassword" placeholder="Xác nhận mật khẩu">
-            <button id="doRegisterBtn">Đăng ký</button>
-        </div>
-    </div>
-</div>
+    </header>
 
-<!-- Popup nhập địa chỉ giao hàng -->
-<div id="addressPopup" class="address-popup">
-    <div class="address-container">
-        <span class="close-address" id="closeAddressBtn">&times;</span>
-        <h3>📦 Thông tin giao hàng</h3>
-        <div class="address-form">
-            <input type="text" id="fullName" placeholder="Họ và tên người nhận">
-            <input type="tel" id="phoneNumber" placeholder="Số điện thoại">
-            <input type="text" id="address" placeholder="Địa chỉ cụ thể (số nhà, đường, phường/xã)">
-            <input type="text" id="city" placeholder="Thành phố / Quận / Huyện">
-            <textarea id="note" rows="2" placeholder="Ghi chú (nếu có)"></textarea>
-            <div class="address-actions">
-                <button id="confirmAddressBtn">Xác nhận đặt hàng</button>
-                <button id="cancelAddressBtn">Hủy</button>
+    <!-- THANH DANH MỤC -->
+    <nav class="category-nav">
+        <button class="cat-btn active" onclick="filterProducts('all', this)">Tất cả</button>
+        <button class="cat-btn" onclick="filterProducts('BanPhim', this)">Bàn Phím</button>
+        <button class="cat-btn" onclick="filterProducts('BoNguon', this)">Bộ Nguồn</button>
+        <button class="cat-btn" onclick="filterProducts('CapPhuKien', this)">Cáp & Phụ Kiện</button>
+        <button class="cat-btn" onclick="filterProducts('Card', this)">Card</button>
+        <button class="cat-btn" onclick="filterProducts('Chuot', this)">Chuột</button>
+        <button class="cat-btn" onclick="filterProducts('CPU', this)">CPU</button>
+        <button class="cat-btn" onclick="filterProducts('Mainboard', this)">Mainboard</button>
+        <button class="cat-btn" onclick="filterProducts('ManHinh', this)">Màn Hình</button>
+        <button class="cat-btn" onclick="filterProducts('OCung', this)">Ổ Cứng</button>
+        <button class="cat-btn" onclick="filterProducts('RAM', this)">RAM</button>
+        <button class="cat-btn" onclick="filterProducts('TaiNghe', this)">Tai Nghe</button>
+        <button class="cat-btn" onclick="filterProducts('TanNhiet', this)">Tản Nhiệt</button>
+        <button class="cat-btn" onclick="filterProducts('VoMayTinh', this)">Vỏ Máy Tính</button>
+    </nav>
+
+    <!-- BANNER -->
+    <section id="banner-section" class="hero-banner">
+        <div class="hero-content">
+            <span class="hero-tag">⚡ BUILD PC THEO YÊU CẦU</span>
+            <h1>Nâng Cấp Máy Tính<br>Của Bạn Ngay Hôm Nay</h1>
+            <p>Hàng chính hãng - Bảo hành 36 tháng - Trả góp 0%</p>
+            <button class="hero-btn" onclick="scrollToProducts()">Mua Ngay</button>
+        </div>
+    </section>
+
+    <!-- TRANG CHỦ -->
+    <main id="page-home" class="page-section">
+        <div class="section-header">
+            <h2 id="page-title">Sản phẩm nổi bật</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="product-grid" id="product-list"></div>
+    </main>
+
+    <!-- TRANG ĐĂNG NHẬP -->
+    <main id="page-login" class="page-section auth-container" style="display:none;">
+        <div class="auth-box">
+            <h2>Đăng Nhập Tài Khoản</h2>
+            <p style="color:#666; font-size: 14px; margin-bottom: 20px;">(Admin test: <b>admin / 123</b>)</p>
+            <input type="text" id="username" placeholder="Tên đăng nhập">
+            <input type="password" id="password" placeholder="Mật khẩu">
+            <button onclick="login()">Đăng Nhập</button>
+            <p style="margin-top:15px; font-size:14px;">Chưa có tài khoản? <a href="#" onclick="showPage('register'); return false;" style="color:#22c55e; font-weight:700;">Đăng ký ngay</a></p>
+        </div>
+    </main>
+
+    <!-- TRANG ĐĂNG KÝ -->
+    <main id="page-register" class="page-section auth-container" style="display:none;">
+        <div class="auth-box">
+            <h2>Đăng Ký Tài Khoản</h2>
+            <input type="text" id="reg-username" placeholder="Tên đăng nhập">
+            <input type="password" id="reg-password" placeholder="Mật khẩu">
+            <input type="text" id="reg-fullname" placeholder="Họ và tên">
+            <input type="text" id="reg-phone" placeholder="Số điện thoại">
+            <input type="email" id="reg-email" placeholder="Email (tùy chọn)">
+            <button onclick="register()">Đăng Ký</button>
+            <p style="margin-top:15px; font-size:14px;">Đã có tài khoản? <a href="#" onclick="showPage('login'); return false;" style="color:#22c55e; font-weight:700;">Đăng nhập</a></p>
+        </div>
+    </main>
+
+    <!-- TRANG THANH TOÁN / ĐẶT HÀNG -->
+    <main id="page-checkout" class="page-section" style="display:none;">
+        <div class="section-header">
+            <h2>Thông Tin Đặt Hàng</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="checkout-wrapper">
+            <div class="checkout-form">
+                <h3>📋 Thông tin người nhận</h3>
+                <input type="text" id="co-fullname" placeholder="Họ và tên *">
+                <input type="text" id="co-phone" placeholder="Số điện thoại *">
+                <input type="email" id="co-email" placeholder="Email (tùy chọn)">
+
+                <h3>📍 Địa chỉ giao hàng</h3>
+                <select id="co-province" onchange="loadDistricts()">
+                    <option value="">-- Chọn Tỉnh/Thành phố --</option>
+                </select>
+                <select id="co-district" onchange="loadWards()">
+                    <option value="">-- Chọn Quận/Huyện --</option>
+                </select>
+                <select id="co-ward">
+                    <option value="">-- Chọn Phường/Xã --</option>
+                </select>
+                <input type="text" id="co-address" placeholder="Số nhà, tên đường *">
+
+                <h3>💳 Phương thức thanh toán</h3>
+                <div class="payment-options">
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="COD" checked>
+                        <span>💵 Thanh toán tiền mặt khi nhận hàng (COD)</span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="BANK">
+                        <span>🏦 Chuyển khoản ngân hàng</span>
+                    </label>
+                </div>
+                <div id="bank-info" style="display:none; background:#f0fdf4; padding:15px; border-radius:10px; margin-top:10px; font-size:14px; border: 1px solid #bbf7d0;">
+                    <b>Quét mã QR để chuyển khoản:</b>
+                    <div style="text-align:center; margin-top:12px;">
+                        <img id="qr-image" src="" alt="QR Chuyển khoản"
+                             style="max-width:220px; width:100%; border-radius:10px; border:2px solid #22c55e; background:white; padding:8px;">
+                    </div>
+                    <div style="margin-top:12px; line-height:1.7;">
+                        Ngân hàng: <b>MBbank</b><br>
+                        Số TK: <b>0961874497</b><br>
+                        Chủ TK: <b>LINH KIEN PC STORE</b><br>
+                        Số tiền cần chuyển: <b id="qr-amount" style="color:#dc2626;">0 VND</b><br>
+                        Nội dung: <b id="qr-content">[Mã đơn hàng]</b>
+                    </div>
+                    <div style="margin-top:14px;">
+                        <button type="button" id="demo-transfer-btn" onclick="confirmDemoTransfer()"
+                                style="width:100%; padding:10px 14px; background:#16a34a; color:white; border:none; border-radius:8px; font-weight:700; cursor:pointer;">
+                            💸 Xác nhận đã chuyển khoản (Demo)
+                        </button>
+                        <div id="transfer-status-msg" style="display:none; margin-top:10px; padding:10px 12px; border-radius:8px; background:#dcfce7; color:#166534; font-weight:700; text-align:center;">
+                            ✅ Chuyển khoản thành công! Bạn có thể bấm "Xác Nhận Đặt Hàng".
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="checkout-summary">
+                <h3>🛒 Đơn hàng của bạn</h3>
+                <div id="checkout-items"></div>
+                <div class="checkout-total">
+                    <span>Tổng cộng:</span>
+                    <span id="checkout-total-price" style="color:#dc2626;">0 đ</span>
+                </div>
+                <button class="checkout-btn" onclick="placeOrder()">Xác Nhận Đặt Hàng</button>
+                <button class="back-btn" onclick="showPage('home')">← Tiếp tục mua sắm</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- TRANG LỊCH SỬ MUA HÀNG -->
+    <main id="page-history" class="page-section" style="display:none;">
+        <div class="section-header">
+            <h2>Lịch Sử Mua Hàng</h2>
+            <div class="section-line"></div>
+        </div>
+        <div id="history-list"></div>
+    </main>
+
+    <!-- TRANG ADMIN -->
+    <main id="page-admin" class="page-section" style="display:none;">
+        <div class="section-header">
+            <h2>Quản Trị Hệ Thống (Admin)</h2>
+            <div class="section-line"></div>
+        </div>
+
+        <div class="admin-tabs">
+            <button class="admin-tab active" onclick="switchAdminTab('orders', this)">📦 Quản Lý Đơn Hàng</button>
+            <button class="admin-tab" onclick="switchAdminTab('add-product', this)">➕ Thêm Sản Phẩm</button>
+            <button class="admin-tab" onclick="switchAdminTab('customers', this)">👥 Khách Hàng & Lịch Sử</button>
+            <button class="admin-tab" onclick="switchAdminTab('history-log', this)">📜 Lịch Sử Giao Dịch</button>
+        </div>
+
+        <!-- Tab Đơn Hàng -->
+        <div id="admin-tab-orders" class="admin-tab-content">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Mã Đơn</th>
+                        <th>Khách Hàng</th>
+                        <th>SĐT</th>
+                        <th>Tổng Tiền</th>
+                        <th>Thanh Toán</th>
+                        <th>Trạng Thái</th>
+                        <th>Hành Động</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-orders-body"></tbody>
+            </table>
+        </div>
+
+        <!-- Tab Thêm / Sửa / Xóa Sản Phẩm -->
+        <div id="admin-tab-add-product" class="admin-tab-content" style="display:none;">
+            <div class="checkout-form" style="max-width: 720px; margin-bottom: 30px;">
+                <h3 id="prod-form-title">🛠️ Thêm Sản Phẩm Mới & Nội Dung Chi Tiết</h3>
+                <input type="text" id="new-prod-name" placeholder="Tên sản phẩm * (VD: Card RTX 4070 Super)">
+                <input type="number" id="new-prod-price" placeholder="Giá bán (VND) * (VD: 16500000)" min="1000" step="1000">
+                <select id="new-prod-category">
+                    <option value="">-- Chọn danh mục * --</option>
+                    <option value="BanPhim">Bàn Phím</option>
+                    <option value="BoNguon">Bộ Nguồn</option>
+                    <option value="CapPhuKien">Cáp & Phụ Kiện</option>
+                    <option value="Card">Card</option>
+                    <option value="Chuot">Chuột</option>
+                    <option value="CPU">CPU</option>
+                    <option value="Mainboard">Mainboard</option>
+                    <option value="ManHinh">Màn Hình</option>
+                    <option value="OCung">Ổ Cứng</option>
+                    <option value="RAM">RAM</option>
+                    <option value="TaiNghe">Tai Nghe</option>
+                    <option value="TanNhiet">Tản Nhiệt</option>
+                    <option value="VoMayTinh">Vỏ Máy Tính</option>
+                </select>
+                <div style="margin-bottom: 12px;">
+                    <label for="new-prod-image-file" style="display:block; font-size:13px; font-weight:600; color:#334155; margin-bottom:6px;">
+                        🖼️ Chọn ảnh sản phẩm từ máy <span id="prod-img-required">*</span>
+                    </label>
+                    <input type="file" id="new-prod-image-file" accept="image/*" onchange="handleNewProductImageFile(this)"
+                           style="padding:10px; background:#f8fafc;">
+                    <div id="new-prod-preview-wrap" style="display:none; margin-top:10px; text-align:center; background:#f8fafc; padding:12px; border-radius:10px; border:1px dashed #cbd5e1;">
+                        <img id="new-prod-image-preview" src="" alt="Xem trước ảnh sản phẩm"
+                             style="max-height:150px; max-width:100%; object-fit:contain; border-radius:8px;">
+                    </div>
+                </div>
+                <textarea id="new-prod-desc" rows="4" placeholder="Nội dung / mô tả chi tiết sản phẩm * (thông số, bảo hành, tính năng...)"
+                          style="width:100%; padding:12px; margin-bottom:10px; border:2px solid #e2e8f0; border-radius:10px; font-size:14px; outline:none; font-family:'Inter',sans-serif; resize:vertical;"></textarea>
+
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <button type="button" class="checkout-btn" id="prod-submit-btn" onclick="saveProductByAdmin()" style="flex:1; min-width:200px;">
+                        ➕ Lưu Sản Phẩm Mới
+                    </button>
+                    <button type="button" class="back-btn" id="prod-cancel-edit-btn" onclick="cancelEditProduct()" style="display:none; width:auto; padding:12px 20px; margin-top:0;">
+                        ✖ Hủy sửa
+                    </button>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top: 20px;">
+                <h2>Danh Sách Sản Phẩm Hiện Có</h2>
+                <div class="section-line"></div>
+            </div>
+
+            <input type="text" id="admin-prod-search" placeholder="🔍 Tìm nhanh sản phẩm theo tên hoặc danh mục..."
+                   oninput="renderAdminProducts()"
+                   style="width:100%; max-width:450px; padding:11px 16px; margin-bottom:15px; border:2px solid #e2e8f0; border-radius:10px; font-size:14px; outline:none; background:white;">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Ảnh</th>
+                        <th>Tên Sản Phẩm</th>
+                        <th>Danh Mục</th>
+                        <th>Giá Bán</th>
+                        <th>Hành Động</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-products-body"></tbody>
+            </table>
+        </div>
+
+        <!-- Tab Khách Hàng -->
+        <div id="admin-tab-customers" class="admin-tab-content" style="display:none;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tên Đăng Nhập</th>
+                        <th>Họ Tên</th>
+                        <th>SĐT</th>
+                        <th>Email</th>
+                        <th>Số Đơn</th>
+                        <th>Hành Động</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-customers-body"></tbody>
+            </table>
+        </div>
+
+        <!-- Tab Lịch Sử Giao Dịch Toàn Hệ Thống -->
+        <div id="admin-tab-history-log" class="admin-tab-content" style="display:none;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Mã Đơn</th>
+                        <th>Thời Gian</th>
+                        <th>Tài Khoản / Người Nhận</th>
+                        <th>Chi Tiết Sản Phẩm</th>
+                        <th>Tổng Tiền</th>
+                        <th>Thanh Toán</th>
+                        <th>Trạng Thái</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-history-log-body"></tbody>
+            </table>
+        </div>
+
+        <!-- Chi tiết lịch sử khách hàng -->
+        <div id="admin-customer-history" style="display:none; margin-top:30px;">
+            <div class="section-header">
+                <h2 id="customer-history-title">Lịch Sử Mua Hàng</h2>
+                <div class="section-line"></div>
+            </div>
+            <button class="back-btn" onclick="closeCustomerHistory()">← Quay lại danh sách</button>
+            <div id="customer-history-list" style="margin-top:20px;"></div>
+        </div>
+    </main>
+
+    <!-- MODAL GIỎ HÀNG -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🛒 Giỏ Hàng Của Bạn</h2>
+                <span class="close" onclick="toggleCart()">&times;</span>
+            </div>
+            <ul id="cart-items"></ul>
+            <div class="modal-footer">
+                <h3>Tổng cộng: <span id="cart-total" style="color: #dc2626;">0 đ</span></h3>
+                <button class="checkout-btn" onclick="goToCheckout()">Tiến Hành Đặt Hàng</button>
             </div>
         </div>
     </div>
-</div>
 
-<!-- Popup lịch sử mua hàng -->
-<div id="historyPopup" class="history-popup">
-    <div class="history-container">
-        <span class="close-history" id="closeHistoryBtn">&times;</span>
-        <h3><i class="fas fa-history"></i> Lịch sử mua hàng</h3>
-        <div id="historyList" class="history-list">
-            <p class="empty-history">📭 Chưa có đơn hàng nào. Hãy mua sắm ngay!</p>
-        </div>
-    </div>
-</div>
+    <!-- TOAST THÔNG BÁO -->
+    <div id="toast" class="toast"></div>
 
-<script src="js/cart.js"></script>
-<script src="js/main.js"></script>
-
+    <script src="script.js"></script>
 </body>
 </html>
